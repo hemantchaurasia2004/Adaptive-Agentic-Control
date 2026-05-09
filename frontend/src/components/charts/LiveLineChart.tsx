@@ -19,20 +19,29 @@ export function LiveLineChart({
 }: {
   data: Record<string, number | string>[];
   title: string;
-  series: SeriesDef[];
+  series: (SeriesDef & { dashed?: boolean })[];
 }) {
   return (
-    <div className="rounded-xl border border-cyan-900/50 bg-slate-950/70 p-3">
-      <h3 className="mb-2 text-sm font-semibold text-cyan-200">{title}</h3>
+    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <h3 className="mb-2 text-sm font-semibold text-slate-700">{title}</h3>
       <div className="h-56 w-full">
         <ResponsiveContainer>
           <LineChart data={data}>
-            <CartesianGrid stroke="#123145" strokeDasharray="3 3" />
-            <XAxis dataKey="t" stroke="#6aa9c7" tick={{ fontSize: 11 }} />
-            <YAxis stroke="#6aa9c7" tick={{ fontSize: 11 }} />
+            <CartesianGrid stroke="#e5e7eb" strokeDasharray="4 4" />
+            <XAxis dataKey="t" stroke="#64748b" tick={{ fontSize: 11 }} />
+            <YAxis stroke="#64748b" tick={{ fontSize: 11 }} />
             <Tooltip />
             {series.map((s) => (
-              <Line key={s.key} type="monotone" dataKey={s.key} stroke={s.color} dot={false} name={s.name} />
+              <Line
+                key={s.key}
+                type="monotone"
+                dataKey={s.key}
+                stroke={s.color}
+                dot={false}
+                name={s.name}
+                strokeWidth={2}
+                strokeDasharray={s.dashed ? "6 4" : undefined}
+              />
             ))}
           </LineChart>
         </ResponsiveContainer>

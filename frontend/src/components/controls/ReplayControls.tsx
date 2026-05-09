@@ -9,12 +9,12 @@ export function ReplayControls() {
   const setSpeedMultiplier = useTelemetryStore((s) => s.setSpeedMultiplier);
 
   return (
-    <div className="rounded-lg border border-indigo-900/50 bg-slate-950/70 p-3">
-      <p className="mb-2 text-xs text-indigo-300">Replay & Speed</p>
+    <div className="rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
+      <p className="mb-2 text-xs font-medium text-slate-600">Replay & Speed</p>
       <div className="flex items-center gap-3">
         <button
           onClick={() => setReplayMode(!replayMode)}
-          className="rounded bg-indigo-700 px-3 py-1 text-xs text-white"
+          className="rounded bg-indigo-600 px-3 py-1 text-xs text-white"
         >
           {replayMode ? "Disable Replay" : "Enable Replay"}
         </button>
@@ -26,7 +26,7 @@ export function ReplayControls() {
           value={speedMultiplier}
           onChange={(e) => setSpeedMultiplier(Number(e.target.value))}
         />
-        <span className="text-xs text-slate-200">{speedMultiplier.toFixed(1)}x</span>
+        <span className="text-xs text-slate-600">{speedMultiplier.toFixed(1)}x</span>
       </div>
     </div>
   );

@@ -38,11 +38,11 @@ export default function DashboardPage() {
   );
 
   return (
-    <main className="min-h-screen bg-slate-950 p-6 text-slate-100">
+    <main className="min-h-screen bg-slate-50 p-6 text-slate-900">
       <div className="mx-auto max-w-[1400px] space-y-4">
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold text-cyan-100">Agentic Adaptive Control Command Center</h1>
-          <span className={`rounded px-3 py-1 text-xs ${connected ? "bg-emerald-700" : "bg-rose-700"}`}>
+          <h1 className="text-2xl font-bold text-slate-900">Agentic Adaptive Control Command Center</h1>
+          <span className={`rounded-full px-3 py-1 text-xs font-medium ${connected ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}`}>
             {connected ? "LIVE CONNECTED" : "DISCONNECTED"}
           </span>
         </div>
@@ -61,28 +61,28 @@ export default function DashboardPage() {
             title="System Output vs Setpoint"
             data={chartData}
             series={[
-              { key: "setpoint", color: "#22d3ee", name: "Setpoint" },
-              { key: "output_aac", color: "#a78bfa", name: "AAC" },
-              { key: "output_baseline", color: "#f43f5e", name: "Baseline" },
+              { key: "output_baseline", color: "#60a5fa", name: "Baseline" },
+              { key: "output_aac", color: "#b91c1c", name: "AAC" },
+              { key: "setpoint", color: "#6b7280", name: "Setpoint", dashed: true },
             ]}
           />
           <LiveLineChart
             title="PID Gain Adaptation"
             data={chartData}
             series={[
-              { key: "kp", color: "#22d3ee", name: "Kp" },
-              { key: "ki", color: "#34d399", name: "Ki" },
-              { key: "kd", color: "#f59e0b", name: "Kd" },
+              { key: "kp", color: "#1d4ed8", name: "Kp" },
+              { key: "ki", color: "#047857", name: "Ki" },
+              { key: "kd", color: "#b45309", name: "Kd" },
             ]}
           />
-          <LiveLineChart title="Jitter Visualization" data={chartData} series={[{ key: "jitter", color: "#f43f5e", name: "Noise/Jitter" }]} />
-          <LiveLineChart title="UQ / Confidence" data={chartData} series={[{ key: "confidence", color: "#60a5fa", name: "Confidence" }]} />
-          <LiveLineChart title="RL Reward" data={chartData} series={[{ key: "reward", color: "#a78bfa", name: "Reward" }]} />
-          <LiveLineChart title="Control Latency" data={chartData} series={[{ key: "latency", color: "#f97316", name: "Latency (ms)" }]} />
+          <LiveLineChart title="Jitter Visualization" data={chartData} series={[{ key: "jitter", color: "#dc2626", name: "Noise/Jitter" }]} />
+          <LiveLineChart title="UQ / Confidence" data={chartData} series={[{ key: "confidence", color: "#2563eb", name: "Confidence" }]} />
+          <LiveLineChart title="RL Reward" data={chartData} series={[{ key: "reward", color: "#7c3aed", name: "Reward" }]} />
+          <LiveLineChart title="Control Latency" data={chartData} series={[{ key: "latency", color: "#ea580c", name: "Latency (ms)" }]} />
         </div>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-          <LiveLineChart title="Context Switching Timeline" data={chartData} series={[{ key: "control", color: "#22c55e", name: "Control Signal Proxy" }]} />
+          <LiveLineChart title="Context Switching Timeline" data={chartData} series={[{ key: "control", color: "#0891b2", name: "Control Signal Proxy" }]} />
           <ResolutionHeatmap level={latest?.resolution_level ?? 4} />
           <AgentActivityPanel logs={latest?.agent_logs ?? []} />
         </div>

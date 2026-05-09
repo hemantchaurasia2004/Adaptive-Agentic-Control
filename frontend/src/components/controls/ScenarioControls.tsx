@@ -28,12 +28,12 @@ export function ScenarioControls() {
   }
 
   return (
-    <div className="rounded-lg border border-cyan-900/50 bg-slate-950/70 p-3">
-      <p className="mb-2 text-xs text-cyan-300">Demo Scenario</p>
+    <div className="rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
+      <p className="mb-2 text-xs font-medium text-slate-600">Demo Scenario</p>
       <select
         value={scenario}
         onChange={(e) => onChange(e.target.value as Scenario)}
-        className="w-full rounded bg-slate-900 px-3 py-2 text-sm text-slate-100"
+        className="w-full rounded border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700"
       >
         {scenarios.map((item) => (
           <option key={item} value={item}>

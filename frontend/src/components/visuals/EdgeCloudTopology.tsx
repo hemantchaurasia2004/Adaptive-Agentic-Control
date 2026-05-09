@@ -8,14 +8,14 @@ export function EdgeCloudTopology({
   syncStatus?: string;
 }) {
   return (
-    <div className="rounded-xl border border-purple-900/50 bg-slate-950/70 p-4">
-      <h3 className="mb-3 text-sm font-semibold text-purple-200">Edge-Cloud Topology</h3>
+    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <h3 className="mb-3 text-sm font-semibold text-slate-700">Edge-Cloud Topology</h3>
       <div className="flex items-center justify-between text-xs">
-        <div className="rounded bg-slate-900 px-3 py-2 text-cyan-200">EDGE NODE</div>
-        <div className="text-slate-400">==== telemetry / policy ===={">"}</div>
-        <div className="rounded bg-slate-900 px-3 py-2 text-indigo-200">CLOUD ORCHESTRATOR</div>
+        <div className="rounded bg-blue-50 px-3 py-2 font-medium text-blue-700">EDGE NODE</div>
+        <div className="text-slate-500">telemetry / policy flow {">"}</div>
+        <div className="rounded bg-indigo-50 px-3 py-2 font-medium text-indigo-700">CLOUD ORCHESTRATOR</div>
       </div>
-      <p className="mt-3 text-xs text-slate-300">Deploy: {deploymentStatus ?? "idle"} | Sync: {syncStatus ?? "in-sync"}</p>
+      <p className="mt-3 text-xs text-slate-600">Deploy: {deploymentStatus ?? "idle"} | Sync: {syncStatus ?? "in-sync"}</p>
     </div>
   );
 }
